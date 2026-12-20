@@ -1,1 +1,0 @@
-prompt-toolkit>=3.0.50,<4.0

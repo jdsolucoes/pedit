@@ -1,10 +1,10 @@
 # pedit
 
-A simple, lightweight terminal editor for short text such as Git commit messages, built with [prompt-toolkit](https://github.com/prompt-toolkit/python-prompt-toolkit).
+A simple, lightweight terminal editor for short text such as Git commit messages, built in Rust with [ratatui](https://ratatui.rs) and [crossterm](https://github.com/crossterm-rs/crossterm).
 
 ## Requirements
 
-- Python 3.14+
+- Rust (Edition 2024 / Cargo)
 - Git (optional; enables branch info and completions)
 
 ## Installation
@@ -12,7 +12,7 @@ A simple, lightweight terminal editor for short text such as Git commit messages
 ```bash
 git clone https://github.com/jdsolucoes/pedit.git
 cd pedit
-pip install .
+cargo install --path .
 ```
 
 To use `pedit` as your default Git editor:
@@ -33,19 +33,17 @@ pedit path/to/file
 
 | Input | Action |
 | --- | --- |
-| `Meta+Enter` or `Esc`, `Enter` | Save and exit |
+| `Esc`, `Enter` | Save and exit |
 | `Ctrl+C` or `Ctrl+D` (twice) | Quit without saving |
 | `Ctrl+G` | Show current Git branch in the toolbar |
-| `Meta+!` | Run a shell command |
-| `f:` | Autocomplete modified, added, or renamed Git files |
-| `@` | Autocomplete Git commit authors |
+| `Meta+!` or `Esc`, `!` | Run a shell command |
+| `f:` | Autocomplete modified, added, or renamed Git files (`Tab` / `Enter`) |
+| `@` | Autocomplete Git commit authors (`Tab` / `Enter`) |
 
 ## Development
 
 ```bash
-pytest
-ruff check .
-ruff format --check .
-mypy .
+cargo test
+cargo clippy --all-targets -- -D warnings
+cargo fmt --check
 ```
-

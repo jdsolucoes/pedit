@@ -1,0 +1,19 @@
+[package]
+name = "pedit"
+version = "0.3.0"
+edition = "2024"
+description = "A simple yet useful terminal editor for short text, like Git commit messages."
+readme = "README.md"
+
+[[bin]]
+name = "pedit"
+path = "src/main.rs"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+crossterm = "0.29"
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+unicode-width = "0.2"
+
+[dev-dependencies]
+tempfile = "3"
