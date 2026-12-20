@@ -1,50 +1,51 @@
-A simple yet usefull editor for short stuff, like commit messages.
-In case you don't want a full-blown editor just to enter some text.
+# pedit
 
-## Pedit!
-![Italian hand]
-(http://static.memrise.com/uploads/course_photos/969204000140323231243.jpg)
+A simple, lightweight terminal editor for short text such as Git commit messages, built with [prompt-toolkit](https://github.com/prompt-toolkit/python-prompt-toolkit).
 
+## Requirements
 
-Demo
-====
+- Python 3.14+
+- Git (optional; enables branch info and completions)
 
-![GIF1]
-(http://g.recordit.co/0ZyYZwwJtb.gif)
-
-![GIF2]
-(http://g.recordit.co/H2i802rIHT.gif)
-
-
-How to install
-==============
-
-On bash:
+## Installation
 
 ```bash
-git clone https://github.com/jdsolucoes/pedit.git; cd pedit
-pip install -r requirements.txt
-sudo ln -s `pwd`/pedit.py /usr/bin/pedit
-`pedit` # to configure git
+git clone https://github.com/jdsolucoes/pedit.git
+cd pedit
+pip install .
 ```
 
+To use `pedit` as your default Git editor:
 
-On [fish](http://fishshell.com):
-
-```fish
-git clone https://github.com/jdsolucoes/pedit.git; cd pedit
-pip install -r requirements.txt
-sudo ln -s (pwd)/pedit.py /usr/bin/pedit
-eval (pedit) # to configure git
+```bash
+git config --global core.editor pedit
 ```
 
-...and its done! Start commiting!
+## Usage
 
-Interface provided by [prompt-toolkit](https://github.com/jonathanslenders/python-prompt-toolkit)
+Once configured, run `git commit` as usual, or edit any existing file directly:
 
-TODO
-====
+```bash
+pedit path/to/file
+```
 
- * Warn about long lines
- * Integration with the system's clipboard (yes, it's possible with readline)
- * Full featured support for pypy
+### Shortcuts & Completions
+
+| Input | Action |
+| --- | --- |
+| `Meta+Enter` or `Esc`, `Enter` | Save and exit |
+| `Ctrl+C` or `Ctrl+D` (twice) | Quit without saving |
+| `Ctrl+G` | Show current Git branch in the toolbar |
+| `Meta+!` | Run a shell command |
+| `f:` | Autocomplete modified, added, or renamed Git files |
+| `@` | Autocomplete Git commit authors |
+
+## Development
+
+```bash
+pytest
+ruff check .
+ruff format --check .
+mypy .
+```
+

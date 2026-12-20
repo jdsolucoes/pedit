@@ -1,0 +1,34 @@
+[project]
+name = "pedit"
+version = "0.2.0"
+description = "A simple yet useful terminal editor for short text, like Git commit messages."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "prompt-toolkit>=3.0.50,<4.0",
+]
+
+[project.scripts]
+pedit = "pedit:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.15",
+    "pytest>=8.0",
+    "ruff>=0.11",
+]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "DTZ"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
